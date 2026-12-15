@@ -39,4 +39,4 @@ New metrics and status files appear in `artifacts/gpu-suite/results/`. Collectio
 
 ## Data handling
 
-The checkout contains evaluation code and derived scores. Obtain datasets and model weights separately under their respective terms. Use environment variables for credentials and keep generated files outside version control. The Git ignore rules allow only the handover files and selected source files by default.
+The checkout contains evaluation code and derived scores. Obtain datasets and model weights separately under their respective terms. 
