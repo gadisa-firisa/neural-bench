@@ -1,0 +1,7 @@
+neuralbench[fmri]==0.5.0
+neuralset==0.5.0
+neuraltrain[models]==0.5.0
+causilo==1.5.1
+exca==0.6.2
+scikit-learn==1.10.0
+pyriemann==0.12

@@ -1,0 +1,5591 @@
+[
+  {
+    "modality": "fmri",
+    "task": "adhd_diagnosis",
+    "dataset": "Brown2012Adhd200",
+    "variant": null,
+    "studies": [
+      "Brown2012Adhd200"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Fmri",
+      "event_field": "adhd_status",
+      "return_one_hot": true,
+      "aggregation": "single",
+      "predefined_mapping": {
+        "TDC": 0,
+        "ADHD": 1
+      }
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/full/bal_acc",
+    "model_class": "CausiloSpatialPoolLR",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "Brown2012Adhd200",
+    "index": 0,
+    "id": "000_fmri_adhd_diagnosis"
+  },
+  {
+    "modality": "fmri",
+    "task": "age_group",
+    "dataset": "VanEssen2012HumanRest",
+    "variant": null,
+    "studies": [
+      "VanEssen2012HumanRest"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 3,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Fmri",
+      "event_field": "age_group",
+      "return_one_hot": true,
+      "aggregation": "single",
+      "predefined_mapping": {
+        "22-25": 0,
+        "26-30": 1,
+        "31+": 2
+      }
+    },
+    "released": "unset",
+    "manual_studies": [
+      "VanEssen2012HumanRest"
+    ],
+    "headline": "test/full/bal_acc",
+    "model_class": "CausiloSpatialPoolLR",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "VanEssen2012HumanRest",
+    "index": 1,
+    "id": "001_fmri_age_group"
+  },
+  {
+    "modality": "fmri",
+    "task": "asd_diagnosis",
+    "dataset": "DiMartino2014Autism",
+    "variant": null,
+    "studies": [
+      "DiMartino2014Autism"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Fmri",
+      "event_field": "diagnosis",
+      "return_one_hot": true,
+      "aggregation": "single",
+      "predefined_mapping": {
+        "Control": 0,
+        "ASD": 1
+      }
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/full/bal_acc",
+    "model_class": "CausiloSpatialPoolLR",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "DiMartino2014Autism",
+    "index": 2,
+    "id": "002_fmri_asd_diagnosis"
+  },
+  {
+    "modality": "fmri",
+    "task": "cognitive_state",
+    "dataset": "King2019Functional",
+    "variant": null,
+    "studies": [
+      "King2019Functional"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 26,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "task_name",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpatialPoolLR",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "King2019Functional",
+    "index": 3,
+    "id": "003_fmri_cognitive_state"
+  },
+  {
+    "modality": "fmri",
+    "task": "crystallized_intelligence",
+    "dataset": "VanEssen2012HumanRest",
+    "variant": null,
+    "studies": [
+      "VanEssen2012HumanRest"
+    ],
+    "loss": {
+      "name": "MSELoss"
+    },
+    "output": 1,
+    "target": {
+      "=replace=": true,
+      "name": "EventField",
+      "event_types": "Fmri",
+      "event_field": "CogCrystalComp_AgeAdj",
+      "aggregation": "single"
+    },
+    "released": "unset",
+    "manual_studies": [
+      "VanEssen2012HumanRest"
+    ],
+    "headline": "test/full/pearsonr",
+    "model_class": "CausiloSpatialPoolRidge",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "VanEssen2012HumanRest",
+    "index": 4,
+    "id": "004_fmri_crystallized_intelligence"
+  },
+  {
+    "modality": "fmri",
+    "task": "dementia_diagnosis",
+    "dataset": "Jack2008Alzheimers",
+    "variant": null,
+    "studies": [
+      "Jack2008Alzheimers"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 3,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Fmri",
+      "event_field": "dementia_status",
+      "return_one_hot": true,
+      "aggregation": "single",
+      "predefined_mapping": {
+        "CN": 0,
+        "MCI": 1,
+        "AD": 2
+      }
+    },
+    "released": "unset",
+    "manual_studies": [
+      "Jack2008Alzheimers"
+    ],
+    "headline": "test/full/bal_acc",
+    "model_class": "CausiloSpatialPoolLR",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "Jack2008Alzheimers",
+    "index": 5,
+    "id": "005_fmri_dementia_diagnosis"
+  },
+  {
+    "modality": "fmri",
+    "task": "emotion",
+    "dataset": "Pinho2018Individual",
+    "variant": null,
+    "studies": [
+      "Pinho2018Individual"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 3,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "predefined_mapping": {
+        "negative_image": 0,
+        "neutral_image": 1,
+        "positive_image": 2
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpatialPoolLR",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "Pinho2018Individual",
+    "index": 6,
+    "id": "006_fmri_emotion"
+  },
+  {
+    "modality": "fmri",
+    "task": "face_perception",
+    "dataset": "Pinho2018Individual",
+    "variant": null,
+    "studies": [
+      "Pinho2018Individual"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "predefined_mapping": {
+        "Faces_adult": 0,
+        "Faces_child": 0,
+        "Bodies_body": 1,
+        "Bodies_limb": 1,
+        "Characters_number": 1,
+        "Characters_word": 1,
+        "Objects_car": 1,
+        "Objects_instrument": 1,
+        "Places_corridor": 1,
+        "Places_house": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpatialPoolLR",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "Pinho2018Individual",
+    "index": 7,
+    "id": "007_fmri_face_perception"
+  },
+  {
+    "modality": "fmri",
+    "task": "fluid_reasoning",
+    "dataset": "VanEssen2012HumanRest",
+    "variant": null,
+    "studies": [
+      "VanEssen2012HumanRest"
+    ],
+    "loss": {
+      "name": "MSELoss"
+    },
+    "output": 1,
+    "target": {
+      "=replace=": true,
+      "name": "EventField",
+      "event_types": "Fmri",
+      "event_field": "PMAT24_A_CR",
+      "aggregation": "single"
+    },
+    "released": "unset",
+    "manual_studies": [
+      "VanEssen2012HumanRest"
+    ],
+    "headline": "test/full/pearsonr",
+    "model_class": "CausiloSpatialPoolRidge",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "VanEssen2012HumanRest",
+    "index": 8,
+    "id": "008_fmri_fluid_reasoning"
+  },
+  {
+    "modality": "fmri",
+    "task": "go_nogo",
+    "dataset": "Poldrack2016Phenome",
+    "variant": null,
+    "studies": [
+      "Poldrack2016Phenome"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "predefined_mapping": {
+        "GO": 0,
+        "STOP": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpatialPoolLR",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "Poldrack2016Phenome",
+    "index": 9,
+    "id": "009_fmri_go_nogo"
+  },
+  {
+    "modality": "fmri",
+    "task": "inhibitory_control",
+    "dataset": "VanEssen2012HumanRest",
+    "variant": null,
+    "studies": [
+      "VanEssen2012HumanRest"
+    ],
+    "loss": {
+      "name": "MSELoss"
+    },
+    "output": 1,
+    "target": {
+      "=replace=": true,
+      "name": "EventField",
+      "event_types": "Fmri",
+      "event_field": "Flanker_Unadj",
+      "aggregation": "single"
+    },
+    "released": "unset",
+    "manual_studies": [
+      "VanEssen2012HumanRest"
+    ],
+    "headline": "test/full/pearsonr",
+    "model_class": "CausiloSpatialPoolRidge",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "VanEssen2012HumanRest",
+    "index": 10,
+    "id": "010_fmri_inhibitory_control"
+  },
+  {
+    "modality": "fmri",
+    "task": "linguistic_structure",
+    "dataset": "Pinho2018Individual",
+    "variant": null,
+    "studies": [
+      "Pinho2018Individual"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 5,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "predefined_mapping": {
+        "consonant_strings": 0,
+        "pseudoword_list": 1,
+        "jabberwocky": 2,
+        "word_list": 3,
+        "simple_sentence_adj": 4,
+        "simple_sentence_coord": 4,
+        "simple_sentence_cvp": 4,
+        "complex_sentence_subjrel": 4,
+        "complex_sentence_objrel": 4,
+        "complex_sentence_objclef": 4
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpatialPoolLR",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "Pinho2018Individual",
+    "index": 11,
+    "id": "011_fmri_linguistic_structure"
+  },
+  {
+    "modality": "fmri",
+    "task": "mental_arithmetic",
+    "dataset": "Pinho2018Individual",
+    "variant": null,
+    "studies": [
+      "Pinho2018Individual"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "activity",
+      "predefined_mapping": {
+        "rest": 0,
+        "arithmetic": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpatialPoolLR",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "Pinho2018Individual",
+    "index": 12,
+    "id": "012_fmri_mental_arithmetic"
+  },
+  {
+    "modality": "fmri",
+    "task": "mental_workload",
+    "dataset": "Pinho2018Individual",
+    "variant": null,
+    "studies": [
+      "Pinho2018Individual"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 3,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "predefined_mapping": {
+        "stim_load1": 0,
+        "stim_load2": 1,
+        "stim_load3": 2
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpatialPoolLR",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "Pinho2018Individual",
+    "index": 13,
+    "id": "013_fmri_mental_workload"
+  },
+  {
+    "modality": "fmri",
+    "task": "neuroticism",
+    "dataset": "VanEssen2012HumanRest",
+    "variant": null,
+    "studies": [
+      "VanEssen2012HumanRest"
+    ],
+    "loss": {
+      "name": "MSELoss"
+    },
+    "output": 1,
+    "target": {
+      "=replace=": true,
+      "name": "EventField",
+      "event_types": "Fmri",
+      "event_field": "NEOFAC_N",
+      "aggregation": "single"
+    },
+    "released": "unset",
+    "manual_studies": [
+      "VanEssen2012HumanRest"
+    ],
+    "headline": "test/full/pearsonr",
+    "model_class": "CausiloSpatialPoolRidge",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "VanEssen2012HumanRest",
+    "index": 14,
+    "id": "014_fmri_neuroticism"
+  },
+  {
+    "modality": "fmri",
+    "task": "object_position",
+    "dataset": "Pinho2018Individual",
+    "variant": null,
+    "studies": [
+      "Pinho2018Individual"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 8,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "predefined_mapping": {
+        "upper_meridian": 0,
+        "upper_right": 1,
+        "right_meridian": 2,
+        "lower_right": 3,
+        "lower_meridian": 4,
+        "lower_left": 5,
+        "left_meridian": 6,
+        "upper_left": 7
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpatialPoolLR",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "Pinho2018Individual",
+    "index": 15,
+    "id": "015_fmri_object_position"
+  },
+  {
+    "modality": "fmri",
+    "task": "openness",
+    "dataset": "VanEssen2012HumanRest",
+    "variant": null,
+    "studies": [
+      "VanEssen2012HumanRest"
+    ],
+    "loss": {
+      "name": "MSELoss"
+    },
+    "output": 1,
+    "target": {
+      "=replace=": true,
+      "name": "EventField",
+      "event_types": "Fmri",
+      "event_field": "NEOFAC_O",
+      "aggregation": "single"
+    },
+    "released": "unset",
+    "manual_studies": [
+      "VanEssen2012HumanRest"
+    ],
+    "headline": "test/full/pearsonr",
+    "model_class": "CausiloSpatialPoolRidge",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "VanEssen2012HumanRest",
+    "index": 16,
+    "id": "016_fmri_openness"
+  },
+  {
+    "modality": "fmri",
+    "task": "risk_feedback",
+    "dataset": "Poldrack2016Phenome",
+    "variant": null,
+    "studies": [
+      "Poldrack2016Phenome"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Action",
+      "event_field": "outcome",
+      "predefined_mapping": {
+        "cashout": 0,
+        "explosion": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpatialPoolLR",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "Poldrack2016Phenome",
+    "index": 17,
+    "id": "017_fmri_risk_feedback"
+  },
+  {
+    "modality": "fmri",
+    "task": "sex",
+    "dataset": "VanEssen2012HumanRest",
+    "variant": null,
+    "studies": [
+      "VanEssen2012HumanRest"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Fmri",
+      "event_field": "Gender",
+      "return_one_hot": true,
+      "aggregation": "single"
+    },
+    "released": "unset",
+    "manual_studies": [
+      "VanEssen2012HumanRest"
+    ],
+    "headline": "test/full/bal_acc",
+    "model_class": "CausiloSpatialPoolLR",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "VanEssen2012HumanRest",
+    "index": 18,
+    "id": "018_fmri_sex"
+  },
+  {
+    "modality": "fmri",
+    "task": "visual_category",
+    "dataset": "Allen2022MassiveRaw",
+    "variant": null,
+    "studies": [
+      "Allen2022MassiveRaw"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 24,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Image",
+      "event_field": "coco_category",
+      "return_one_hot": true,
+      "predefined_mapping": {
+        "motorcycle": 0,
+        "airplane": 1,
+        "bus": 2,
+        "train": 3,
+        "fire hydrant": 4,
+        "stop sign": 5,
+        "horse": 6,
+        "sheep": 7,
+        "cow": 8,
+        "elephant": 9,
+        "zebra": 10,
+        "giraffe": 11,
+        "umbrella": 12,
+        "skis": 13,
+        "snowboard": 14,
+        "kite": 15,
+        "skateboard": 16,
+        "surfboard": 17,
+        "tennis racket": 18,
+        "pizza": 19,
+        "cake": 20,
+        "bed": 21,
+        "toilet": 22,
+        "clock": 23
+      },
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpatialPoolLR",
+    "feature_description": "Window mean, then 256 fixed bins in the dataset's default spatial representation; exploratory, not anatomical parcels",
+    "baseline": null,
+    "selector": "Allen2022MassiveRaw",
+    "index": 19,
+    "id": "019_fmri_visual_category"
+  },
+  {
+    "modality": "fnirs",
+    "task": "action_observation",
+    "dataset": "Li2020Brain",
+    "variant": null,
+    "studies": [
+      "Li2020Brain"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "predefined_mapping": {
+        "EasyObservation": 0,
+        "DifficultObservation": 0,
+        "EasyExecution": 1,
+        "DifficultExecution": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloMeanSlopeLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "mean_slope_lr",
+    "selector": "Li2020Brain",
+    "index": 20,
+    "id": "020_fnirs_action_observation"
+  },
+  {
+    "modality": "fnirs",
+    "task": "age_group",
+    "dataset": "Moffat2026Longitudinal",
+    "variant": null,
+    "studies": [
+      "Moffat2026Longitudinal"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Fnirs",
+      "event_field": "age_group",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloMeanSlopeLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "mean_slope_lr",
+    "selector": "Moffat2026Longitudinal",
+    "index": 21,
+    "id": "021_fnirs_age_group"
+  },
+  {
+    "modality": "fnirs",
+    "task": "audiovisual_stimulus",
+    "dataset": "Shader2021Use",
+    "variant": null,
+    "studies": [
+      "Shader2021Use"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 3,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloMeanSlopeLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "mean_slope_lr",
+    "selector": "Shader2021Use",
+    "index": 22,
+    "id": "022_fnirs_audiovisual_stimulus"
+  },
+  {
+    "modality": "fnirs",
+    "task": "auditory_stimulus",
+    "dataset": "Luke2021Analysis",
+    "variant": null,
+    "studies": [
+      "Luke2021Analysis"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 3,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloMeanSlopeLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "mean_slope_lr",
+    "selector": "Luke2021Analysis",
+    "index": 23,
+    "id": "023_fnirs_auditory_stimulus"
+  },
+  {
+    "modality": "fnirs",
+    "task": "breath_hold",
+    "dataset": "Goodrick2026Multimodal",
+    "variant": null,
+    "studies": [
+      "Goodrick2026Multimodal"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloMeanSlopeLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "mean_slope_lr",
+    "selector": "Goodrick2026Multimodal",
+    "index": 24,
+    "id": "024_fnirs_breath_hold"
+  },
+  {
+    "modality": "fnirs",
+    "task": "cognitive_state",
+    "dataset": "Ajra2026Multimodal",
+    "variant": null,
+    "studies": [
+      "Ajra2026Multimodal"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 7,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "task",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloMeanSlopeLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "mean_slope_lr",
+    "selector": "Ajra2026Multimodal",
+    "index": 25,
+    "id": "025_fnirs_cognitive_state"
+  },
+  {
+    "modality": "fnirs",
+    "task": "mental_arithmetic",
+    "dataset": "Shin2017OpenFnirs",
+    "variant": null,
+    "studies": [
+      "Shin2017OpenFnirs"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloMeanSlopeLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "mean_slope_lr",
+    "selector": "Shin2017OpenFnirs",
+    "index": 26,
+    "id": "026_fnirs_mental_arithmetic"
+  },
+  {
+    "modality": "fnirs",
+    "task": "mental_workload",
+    "dataset": "Artemenko2026No",
+    "variant": null,
+    "studies": [
+      "Artemenko2026No"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "predefined_mapping": {
+        "addition_simple": 0,
+        "subtraction_simple": 0,
+        "addition_complex": 1,
+        "subtraction_complex": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloMeanSlopeLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "mean_slope_lr",
+    "selector": "Artemenko2026No",
+    "index": 27,
+    "id": "027_fnirs_mental_workload"
+  },
+  {
+    "modality": "fnirs",
+    "task": "motor_execution",
+    "dataset": "MoralesCervantes2025Exploring",
+    "variant": null,
+    "studies": [
+      "MoralesCervantes2025Exploring"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloMeanSlopeLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "mean_slope_lr",
+    "selector": "MoralesCervantes2025Exploring",
+    "index": 28,
+    "id": "028_fnirs_motor_execution"
+  },
+  {
+    "modality": "fnirs",
+    "task": "motor_execution",
+    "dataset": "Yucel2025Quantifying",
+    "variant": "yucel2025quantifying",
+    "studies": [
+      "Yucel2025Quantifying"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "hand_vs_probe",
+      "return_one_hot": true,
+      "aggregation": "trigger",
+      "predefined_mapping": {
+        "ipsilateral": 0,
+        "contralateral": 1
+      }
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloMeanSlopeLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "mean_slope_lr",
+    "selector": "yucel2025quantifying",
+    "index": 29,
+    "id": "029_fnirs_motor_execution"
+  },
+  {
+    "modality": "fnirs",
+    "task": "motor_imagery",
+    "dataset": "Mokienko2026Eeg",
+    "variant": null,
+    "studies": [
+      "Mokienko2026Eeg"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloMeanSlopeLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "mean_slope_lr",
+    "selector": "Mokienko2026Eeg",
+    "index": 30,
+    "id": "030_fnirs_motor_imagery"
+  },
+  {
+    "modality": "fnirs",
+    "task": "movement",
+    "dataset": "Medvedeva2026Multisession",
+    "variant": null,
+    "studies": [
+      "Medvedeva2026Multisession"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloMeanSlopeLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "mean_slope_lr",
+    "selector": "Medvedeva2026Multisession",
+    "index": 31,
+    "id": "031_fnirs_movement"
+  },
+  {
+    "modality": "fnirs",
+    "task": "pain",
+    "dataset": "Geisler2026Profound",
+    "variant": null,
+    "studies": [
+      "Geisler2026Profound"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "predefined_mapping": {
+        "rest": 0,
+        "pain": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloMeanSlopeLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "mean_slope_lr",
+    "selector": "Geisler2026Profound",
+    "index": 32,
+    "id": "032_fnirs_pain"
+  },
+  {
+    "modality": "fnirs",
+    "task": "stroke_diagnosis",
+    "dataset": "Leger2026Cortical",
+    "variant": null,
+    "studies": [
+      "Leger2026Cortical"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "group",
+      "predefined_mapping": {
+        "older": 0,
+        "stroke": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloMeanSlopeLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "mean_slope_lr",
+    "selector": "Leger2026Cortical",
+    "index": 33,
+    "id": "033_fnirs_stroke_diagnosis"
+  },
+  {
+    "modality": "fnirs",
+    "task": "task_rest",
+    "dataset": "Goodrick2026Multimodal",
+    "variant": null,
+    "studies": [
+      "Goodrick2026Multimodal"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Fnirs",
+      "event_field": "task",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloMeanSlopeLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "mean_slope_lr",
+    "selector": "Goodrick2026Multimodal",
+    "index": 34,
+    "id": "034_fnirs_task_rest"
+  },
+  {
+    "modality": "fnirs",
+    "task": "visual_hemifield",
+    "dataset": "Fogarty2025Functional",
+    "variant": null,
+    "studies": [
+      "Fogarty2025Functional"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloMeanSlopeLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "mean_slope_lr",
+    "selector": "Fogarty2025Functional",
+    "index": 35,
+    "id": "035_fnirs_visual_hemifield"
+  },
+  {
+    "modality": "fnirs",
+    "task": "word_generation",
+    "dataset": "Shin2018SimultaneousFnirs",
+    "variant": null,
+    "studies": [
+      "Shin2018SimultaneousFnirs"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloMeanSlopeLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "mean_slope_lr",
+    "selector": "Shin2018SimultaneousFnirs",
+    "index": 36,
+    "id": "036_fnirs_word_generation"
+  },
+  {
+    "modality": "ieeg",
+    "task": "age",
+    "dataset": "Duan2026OmniIeeg",
+    "variant": null,
+    "studies": [
+      "Duan2026OmniIeeg"
+    ],
+    "loss": {
+      "name": "MSELoss"
+    },
+    "output": 1,
+    "target": {
+      "=replace=": true,
+      "name": "EventField",
+      "event_types": "Ieeg",
+      "event_field": "age",
+      "aggregation": "single"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/pearsonr",
+    "model_class": "CausiloSpectrogramMeanRidge",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "spectrogram_mean_ridge",
+    "selector": "Duan2026OmniIeeg",
+    "index": 37,
+    "id": "037_ieeg_age"
+  },
+  {
+    "modality": "ieeg",
+    "task": "anatomical_region",
+    "dataset": "Duan2026OmniIeeg",
+    "variant": null,
+    "studies": [
+      "Duan2026OmniIeeg"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 5,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "ChannelAnnotation",
+      "event_field": "lobe",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpectrogramMeanLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "spectrogram_mean_lr",
+    "selector": "Duan2026OmniIeeg",
+    "index": 38,
+    "id": "038_ieeg_anatomical_region"
+  },
+  {
+    "modality": "ieeg",
+    "task": "attention_direction",
+    "dataset": "Hammer2024Antagonistic",
+    "variant": null,
+    "studies": [
+      "Hammer2024Antagonistic"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "predefined_mapping": {
+        "I-E": 0,
+        "E-I": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpectrogramMeanLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "spectrogram_mean_lr",
+    "selector": "Hammer2024Antagonistic",
+    "index": 39,
+    "id": "039_ieeg_attention_direction"
+  },
+  {
+    "modality": "ieeg",
+    "task": "clinical_event",
+    "dataset": "Nejedly2020MulticenterMayo",
+    "variant": null,
+    "studies": [
+      "Nejedly2020MulticenterMayo"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 3,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloChannelMeanLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "channel_mean_lr",
+    "selector": "Nejedly2020MulticenterMayo",
+    "index": 40,
+    "id": "040_ieeg_clinical_event"
+  },
+  {
+    "modality": "ieeg",
+    "task": "high_freq_oscillation",
+    "dataset": "Duan2026OmniIeegHfo",
+    "variant": null,
+    "studies": [
+      "Duan2026OmniIeegHfo"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 3,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Hfo",
+      "event_field": "state",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpectrogramMeanLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "spectrogram_mean_lr",
+    "selector": "Duan2026OmniIeegHfo",
+    "index": 41,
+    "id": "041_ieeg_high_freq_oscillation"
+  },
+  {
+    "modality": "ieeg",
+    "task": "motor_execution",
+    "dataset": "Miller2019Library",
+    "variant": null,
+    "studies": [
+      "Miller2019Library"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpectrogramMeanLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "spectrogram_mean_lr",
+    "selector": "Miller2019Library",
+    "index": 42,
+    "id": "042_ieeg_motor_execution"
+  },
+  {
+    "modality": "ieeg",
+    "task": "motor_imagery",
+    "dataset": "Miller2019Library",
+    "variant": null,
+    "studies": [
+      "Miller2019Library"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpectrogramMeanLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "spectrogram_mean_lr",
+    "selector": "Miller2019Library",
+    "index": 43,
+    "id": "043_ieeg_motor_imagery"
+  },
+  {
+    "modality": "ieeg",
+    "task": "seizure",
+    "dataset": "Duan2026OmniIeeg",
+    "variant": null,
+    "studies": [
+      "Duan2026OmniIeeg"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Seizure",
+      "event_field": "state",
+      "return_one_hot": true,
+      "aggregation": "sum",
+      "allow_missing": true,
+      "treat_missing_as_separate_class": true
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpectrogramMeanLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "spectrogram_mean_lr",
+    "selector": "Duan2026OmniIeeg",
+    "index": 44,
+    "id": "044_ieeg_seizure"
+  },
+  {
+    "modality": "ieeg",
+    "task": "seizure_onset_zone",
+    "dataset": "Duan2026OmniIeeg",
+    "variant": null,
+    "studies": [
+      "Duan2026OmniIeeg"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "ChannelAnnotation",
+      "event_field": "epileptogenic",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpectrogramMeanLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "spectrogram_mean_lr",
+    "selector": "Duan2026OmniIeeg",
+    "index": 45,
+    "id": "045_ieeg_seizure_onset_zone"
+  },
+  {
+    "modality": "ieeg",
+    "task": "syllable",
+    "dataset": "Bouchard2013Functional",
+    "variant": null,
+    "studies": [
+      "Bouchard2013Functional"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 57,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Syllable",
+      "event_field": "text",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloSpectrogramMeanLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "spectrogram_mean_lr",
+    "selector": "Bouchard2013Functional",
+    "index": 46,
+    "id": "046_ieeg_syllable"
+  },
+  {
+    "modality": "ecg",
+    "task": "age",
+    "dataset": "VanDijk2022Two",
+    "variant": null,
+    "studies": [
+      "VanDijk2022Two"
+    ],
+    "loss": {
+      "name": "MSELoss"
+    },
+    "output": 1,
+    "target": {
+      "=replace=": true,
+      "name": "EventField",
+      "event_types": "Eeg",
+      "event_field": "age",
+      "aggregation": "single"
+    },
+    "released": "unset",
+    "manual_studies": [
+      "VanDijk2022Two"
+    ],
+    "headline": "test/pearsonr",
+    "model_class": "CausiloCovTsRidge",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_ridge",
+    "selector": "VanDijk2022Two",
+    "index": 47,
+    "id": "047_ecg_age"
+  },
+  {
+    "modality": "ecg",
+    "task": "mental_workload",
+    "dataset": "Hinss2023Open",
+    "variant": null,
+    "studies": [
+      "Hinss2023Open"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 3,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Eeg",
+      "event_field": "task",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Hinss2023Open",
+    "index": 48,
+    "id": "048_ecg_mental_workload"
+  },
+  {
+    "modality": "ecg",
+    "task": "sex",
+    "dataset": "VanDijk2022Two",
+    "variant": null,
+    "studies": [
+      "VanDijk2022Two"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Eeg",
+      "event_field": "sex",
+      "return_one_hot": true,
+      "aggregation": "single"
+    },
+    "released": "unset",
+    "manual_studies": [
+      "VanDijk2022Two"
+    ],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "VanDijk2022Two",
+    "index": 49,
+    "id": "049_ecg_sex"
+  },
+  {
+    "modality": "ecg",
+    "task": "sleep_stage",
+    "dataset": "Ghassemi2018You",
+    "variant": null,
+    "studies": [
+      "Ghassemi2018You"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 5,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "allow_missing": true,
+      "event_types": "SleepStage",
+      "event_field": "stage",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Ghassemi2018You",
+    "index": 50,
+    "id": "050_ecg_sleep_stage"
+  },
+  {
+    "modality": "meg",
+    "task": "acoustic_change",
+    "dataset": "McNabb2025Wand",
+    "variant": null,
+    "studies": [
+      "McNabb2025Wand"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.0
+      }
+    },
+    "output": 5,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "predefined_mapping": {
+        "Dur": 0,
+        "Gap": 1,
+        "FreqHi": 2,
+        "FreqLo": 2,
+        "IntHi": 3,
+        "IntLo": 3,
+        "DirL": 4,
+        "DirR": 4
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "McNabb2025Wand",
+    "index": 51,
+    "id": "051_meg_acoustic_change"
+  },
+  {
+    "modality": "meg",
+    "task": "age",
+    "dataset": "McNabb2025Wand",
+    "variant": null,
+    "studies": [
+      "McNabb2025Wand"
+    ],
+    "loss": {
+      "name": "MSELoss"
+    },
+    "output": 1,
+    "target": {
+      "=replace=": true,
+      "name": "EventField",
+      "event_types": "Meg",
+      "event_field": "age",
+      "aggregation": "single"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/pearsonr",
+    "model_class": "CausiloCovTsRidge",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_ridge",
+    "selector": "McNabb2025Wand",
+    "index": 52,
+    "id": "052_meg_age"
+  },
+  {
+    "modality": "meg",
+    "task": "audiovisual_stimulus",
+    "dataset": "Mne2013Sample",
+    "variant": null,
+    "studies": [
+      "Mne2013Sample"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 4,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "Mne2013Sample",
+    "index": 53,
+    "id": "053_meg_audiovisual_stimulus"
+  },
+  {
+    "modality": "meg",
+    "task": "depression_diagnosis",
+    "dataset": "Pirrung2025Hypoactivation",
+    "variant": null,
+    "studies": [
+      "Pirrung2025Hypoactivation"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Meg",
+      "event_field": "diagnosis",
+      "predefined_mapping": {
+        "healthy": 0,
+        "major_depressive_disorder": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/full/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Pirrung2025Hypoactivation",
+    "index": 54,
+    "id": "054_meg_depression_diagnosis"
+  },
+  {
+    "modality": "meg",
+    "task": "feedback_valence",
+    "dataset": "Pirrung2025Hypoactivation",
+    "variant": null,
+    "studies": [
+      "Pirrung2025Hypoactivation"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "feedback",
+      "predefined_mapping": {
+        "loss": 0,
+        "win": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "Pirrung2025Hypoactivation",
+    "index": 55,
+    "id": "055_meg_feedback_valence"
+  },
+  {
+    "modality": "meg",
+    "task": "go_nogo",
+    "dataset": "Nugent2022NimhGonogo",
+    "variant": null,
+    "studies": [
+      "Nugent2022NimhGonogo"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "predefined_mapping": {
+        "go": 0,
+        "nogo": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "Nugent2022NimhGonogo",
+    "index": 56,
+    "id": "056_meg_go_nogo"
+  },
+  {
+    "modality": "meg",
+    "task": "lrp",
+    "dataset": "McNabb2025Wand",
+    "variant": null,
+    "studies": [
+      "McNabb2025Wand"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Action",
+      "event_field": "description",
+      "predefined_mapping": {
+        "left_response": 0,
+        "right_response": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "McNabb2025Wand",
+    "index": 57,
+    "id": "057_meg_lrp"
+  },
+  {
+    "modality": "meg",
+    "task": "mental_arithmetic",
+    "dataset": "LarsonPrior2013AddingStoryMath",
+    "variant": null,
+    "studies": [
+      "LarsonPrior2013AddingStoryMath"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "predefined_mapping": {
+        "story": 0,
+        "math": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [
+      "LarsonPrior2013AddingStoryMath"
+    ],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "LarsonPrior2013AddingStoryMath",
+    "index": 58,
+    "id": "058_meg_mental_arithmetic"
+  },
+  {
+    "modality": "meg",
+    "task": "mental_imagery",
+    "dataset": "Rathee2021Magnetoencephalography",
+    "variant": null,
+    "studies": [
+      "Rathee2021Magnetoencephalography"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 4,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "predefined_mapping": {
+        "Both Hand Imagery": 0,
+        "Both Feet Imagery": 1,
+        "Word Generation Imagery": 2,
+        "Subtraction Imagery": 3
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Rathee2021Magnetoencephalography",
+    "index": 59,
+    "id": "059_meg_mental_imagery"
+  },
+  {
+    "modality": "meg",
+    "task": "mental_workload",
+    "dataset": "LarsonPrior2013AddingWorkingMemory",
+    "variant": null,
+    "studies": [
+      "LarsonPrior2013AddingWorkingMemory"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "memory_load",
+      "predefined_mapping": {
+        "0-back": 0,
+        "2-back": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [
+      "LarsonPrior2013AddingWorkingMemory"
+    ],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "LarsonPrior2013AddingWorkingMemory",
+    "index": 60,
+    "id": "060_meg_mental_workload"
+  },
+  {
+    "modality": "meg",
+    "task": "motor_execution",
+    "dataset": "LarsonPrior2013AddingMotor",
+    "variant": null,
+    "studies": [
+      "LarsonPrior2013AddingMotor"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 4,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "predefined_mapping": {
+        "left_hand": 0,
+        "left_foot": 1,
+        "right_hand": 2,
+        "right_foot": 3
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [
+      "LarsonPrior2013AddingMotor"
+    ],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "LarsonPrior2013AddingMotor",
+    "index": 61,
+    "id": "061_meg_motor_execution"
+  },
+  {
+    "modality": "meg",
+    "task": "n170",
+    "dataset": "LarsonPrior2013AddingWorkingMemory",
+    "variant": null,
+    "studies": [
+      "LarsonPrior2013AddingWorkingMemory"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "predefined_mapping": {
+        "face": 0,
+        "tool": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [
+      "LarsonPrior2013AddingWorkingMemory"
+    ],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "LarsonPrior2013AddingWorkingMemory",
+    "index": 62,
+    "id": "062_meg_n170"
+  },
+  {
+    "modality": "meg",
+    "task": "object_position",
+    "dataset": "Teichmann2022Nature",
+    "variant": null,
+    "studies": [
+      "Teichmann2022Nature"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 4,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "position",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "Teichmann2022Nature",
+    "index": 63,
+    "id": "063_meg_object_position"
+  },
+  {
+    "modality": "meg",
+    "task": "p3",
+    "dataset": "Nugent2022NimhOddball",
+    "variant": null,
+    "studies": [
+      "Nugent2022NimhOddball"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "predefined_mapping": {
+        "standard": 0,
+        "target": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "Nugent2022NimhOddball",
+    "index": 64,
+    "id": "064_meg_p3"
+  },
+  {
+    "modality": "meg",
+    "task": "reaction_time",
+    "dataset": "LarsonPrior2013AddingWorkingMemory",
+    "variant": null,
+    "studies": [
+      "LarsonPrior2013AddingWorkingMemory"
+    ],
+    "loss": {
+      "name": "MSELoss"
+    },
+    "output": 1,
+    "target": {
+      "=replace=": true,
+      "name": "EventField",
+      "event_types": "Stimulus",
+      "event_field": "response_time",
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [
+      "LarsonPrior2013AddingWorkingMemory"
+    ],
+    "headline": "test/pearsonr",
+    "model_class": "CausiloCovTsRidge",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_ridge",
+    "selector": "LarsonPrior2013AddingWorkingMemory",
+    "index": 65,
+    "id": "065_meg_reaction_time"
+  },
+  {
+    "modality": "meg",
+    "task": "sex",
+    "dataset": "Schoffelen2019TwoRest",
+    "variant": null,
+    "studies": [
+      "Schoffelen2019TwoRest"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Meg",
+      "event_field": "sex",
+      "predefined_mapping": {
+        "F": 0,
+        "M": 1
+      },
+      "return_one_hot": true,
+      "aggregation": "single"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/full/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Schoffelen2019TwoRest",
+    "index": 66,
+    "id": "066_meg_sex"
+  },
+  {
+    "modality": "meg",
+    "task": "sustained_processing_negativity",
+    "dataset": "Fadeev2024Attenuated",
+    "variant": null,
+    "studies": [
+      "Fadeev2024Attenuated"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 4,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "stim_class",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "Fadeev2024Attenuated",
+    "index": 67,
+    "id": "067_meg_sustained_processing_negativity"
+  },
+  {
+    "modality": "meg",
+    "task": "typing",
+    "dataset": "Levy2026NoninvasiveMeg",
+    "variant": null,
+    "studies": [
+      "Levy2026NoninvasiveMeg"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.0
+      }
+    },
+    "output": 29,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Keystroke",
+      "event_field": "button",
+      "predefined_mapping": {
+        "s": 0,
+        "o": 1,
+        "t": 2,
+        "e": 3,
+        "n": 4,
+        "c": 5,
+        "i": 6,
+        "a": 7,
+        "<space>": 8,
+        "d": 9,
+        "l": 10,
+        "r": 11,
+        "b": 12,
+        "<special>": 13,
+        "z": 14,
+        "v": 15,
+        "f": 16,
+        "m": 17,
+        "u": 18,
+        "h": 19,
+        "p": 20,
+        "g": 21,
+        "q": 22,
+        "w": 23,
+        "x": 24,
+        "y": 25,
+        "j": 26,
+        "\u00fd": 13,
+        "\u0014": 13,
+        "k": 27,
+        "\u00fc": 13,
+        "\u00fb": 13,
+        "\u00a3": 13,
+        "\u00a4": 13,
+        "<number>": 28,
+        "-": 13,
+        "\u00bf": 13,
+        "`": 13
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Levy2026NoninvasiveMeg",
+    "index": 68,
+    "id": "068_meg_typing"
+  },
+  {
+    "modality": "eeg",
+    "task": "age",
+    "dataset": "Getzmann2024Resting",
+    "variant": null,
+    "studies": [
+      "Getzmann2024Resting"
+    ],
+    "loss": {
+      "name": "MSELoss"
+    },
+    "output": 1,
+    "target": {
+      "=replace=": true,
+      "name": "EventField",
+      "event_types": "Eeg",
+      "event_field": "age",
+      "aggregation": "single"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/pearsonr",
+    "model_class": "CausiloCovTsRidge",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_ridge",
+    "selector": "Getzmann2024Resting",
+    "index": 69,
+    "id": "069_eeg_age"
+  },
+  {
+    "modality": "eeg",
+    "task": "age",
+    "dataset": "Shirazi2024Hbn",
+    "variant": "shirazi2024hbn",
+    "studies": [
+      "Shirazi2024Hbn"
+    ],
+    "loss": {
+      "name": "MSELoss"
+    },
+    "output": 1,
+    "target": {
+      "=replace=": true,
+      "name": "EventField",
+      "event_types": "Eeg",
+      "event_field": "age",
+      "aggregation": "single"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/pearsonr",
+    "model_class": "CausiloCovTsRidge",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_ridge",
+    "selector": "shirazi2024hbn",
+    "index": 70,
+    "id": "070_eeg_age"
+  },
+  {
+    "modality": "eeg",
+    "task": "artifact",
+    "dataset": "Hamid2020Tuar",
+    "variant": null,
+    "studies": [
+      "Hamid2020Tuar"
+    ],
+    "loss": {
+      "name": "BCEWithLogitsLoss"
+    },
+    "output": 5,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Artifact",
+      "event_field": "state",
+      "return_one_hot": true,
+      "aggregation": "sum",
+      "allow_missing": true
+    },
+    "released": "unset",
+    "manual_studies": [
+      "Hamid2020Tuar"
+    ],
+    "headline": "test/f1_score_macro",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Hamid2020Tuar",
+    "index": 71,
+    "id": "071_eeg_artifact"
+  },
+  {
+    "modality": "eeg",
+    "task": "audiovisual_stimulus",
+    "dataset": "Mne2013SampleEeg",
+    "variant": null,
+    "studies": [
+      "Mne2013SampleEeg"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 4,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "Mne2013SampleEeg",
+    "index": 72,
+    "id": "072_eeg_audiovisual_stimulus"
+  },
+  {
+    "modality": "eeg",
+    "task": "clinical_event",
+    "dataset": "Harati2015Tuev",
+    "variant": null,
+    "studies": [
+      "Harati2015Tuev"
+    ],
+    "loss": {
+      "name": "BCEWithLogitsLoss"
+    },
+    "output": 6,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": [
+        "EpileptiformActivity",
+        "Artifact"
+      ],
+      "event_field": "state",
+      "return_one_hot": true,
+      "aggregation": "sum",
+      "allow_missing": true
+    },
+    "released": "unset",
+    "manual_studies": [
+      "Harati2015Tuev"
+    ],
+    "headline": "test/f1_score_macro",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Harati2015Tuev",
+    "index": 73,
+    "id": "073_eeg_clinical_event"
+  },
+  {
+    "modality": "eeg",
+    "task": "cvep",
+    "dataset": "Thielen2021From",
+    "variant": null,
+    "studies": [
+      "Thielen2021From"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 20,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Thielen2021From",
+    "index": 74,
+    "id": "074_eeg_cvep"
+  },
+  {
+    "modality": "eeg",
+    "task": "cvep",
+    "dataset": "CabreraCastillos2023BurstCvep100",
+    "variant": "castillos2023burstcvep100",
+    "studies": [
+      "CabreraCastillos2023BurstCvep100"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 4,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "castillos2023burstcvep100",
+    "index": 75,
+    "id": "075_eeg_cvep"
+  },
+  {
+    "modality": "eeg",
+    "task": "cvep",
+    "dataset": "CabreraCastillos2023BurstVep100",
+    "variant": "castillos2023burstvep100",
+    "studies": [
+      "CabreraCastillos2023BurstVep100"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 4,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "castillos2023burstvep100",
+    "index": 76,
+    "id": "076_eeg_cvep"
+  },
+  {
+    "modality": "eeg",
+    "task": "cvep",
+    "dataset": "CabreraCastillos2023BurstVep40",
+    "variant": "castillos2023burstvep40",
+    "studies": [
+      "CabreraCastillos2023BurstVep40"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 4,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "castillos2023burstvep40",
+    "index": 77,
+    "id": "077_eeg_cvep"
+  },
+  {
+    "modality": "eeg",
+    "task": "cvep",
+    "dataset": "CabreraCastillos2023BurstCvep40",
+    "variant": "castillos2023cvep40",
+    "studies": [
+      "CabreraCastillos2023BurstCvep40"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 4,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "castillos2023cvep40",
+    "index": 78,
+    "id": "078_eeg_cvep"
+  },
+  {
+    "modality": "eeg",
+    "task": "cvep",
+    "dataset": "MartinezCagigal2023Dataset",
+    "variant": "martinezCagigal2023checker",
+    "studies": [
+      "MartinezCagigal2023Dataset"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 9,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "martinezCagigal2023checker",
+    "index": 79,
+    "id": "079_eeg_cvep"
+  },
+  {
+    "modality": "eeg",
+    "task": "cvep",
+    "dataset": "MartinezCagigal2024Dataset",
+    "variant": "martinezCagigal2023pary",
+    "studies": [
+      "MartinezCagigal2024Dataset"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 16,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "martinezCagigal2023pary",
+    "index": 80,
+    "id": "080_eeg_cvep"
+  },
+  {
+    "modality": "eeg",
+    "task": "dementia_diagnosis",
+    "dataset": "Miltiadous2023Dice",
+    "variant": null,
+    "studies": [
+      "Miltiadous2023Dice"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 3,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Eeg",
+      "event_field": "diagnosis",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/full/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Miltiadous2023Dice",
+    "index": 81,
+    "id": "081_eeg_dementia_diagnosis"
+  },
+  {
+    "modality": "eeg",
+    "task": "emotion",
+    "dataset": "Chen2023Large",
+    "variant": null,
+    "studies": [
+      "Chen2023Large"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 9,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Chen2023Large",
+    "index": 82,
+    "id": "082_eeg_emotion"
+  },
+  {
+    "modality": "eeg",
+    "task": "ern",
+    "dataset": "Kappenman2021ErpErn",
+    "variant": null,
+    "studies": [
+      "Kappenman2021ErpErn"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "Kappenman2021ErpErn",
+    "index": 83,
+    "id": "083_eeg_ern"
+  },
+  {
+    "modality": "eeg",
+    "task": "ern",
+    "dataset": "Chavarriaga2010Learning",
+    "variant": "chavarriaga2010",
+    "studies": [
+      "Chavarriaga2010Learning"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "chavarriaga2010",
+    "index": 84,
+    "id": "084_eeg_ern"
+  },
+  {
+    "modality": "eeg",
+    "task": "ern",
+    "dataset": "Kueper2024Eeg",
+    "variant": "kueper2024",
+    "studies": [
+      "Kueper2024Eeg"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "kueper2024",
+    "index": 85,
+    "id": "085_eeg_ern"
+  },
+  {
+    "modality": "eeg",
+    "task": "lrp",
+    "dataset": "Kappenman2021ErpLrp",
+    "variant": null,
+    "studies": [
+      "Kappenman2021ErpLrp"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "Kappenman2021ErpLrp",
+    "index": 86,
+    "id": "086_eeg_lrp"
+  },
+  {
+    "modality": "eeg",
+    "task": "mental_arithmetic",
+    "dataset": "Zyma2019Electroencephalograms",
+    "variant": null,
+    "studies": [
+      "Zyma2019Electroencephalograms"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Eeg",
+      "event_field": "task",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Zyma2019Electroencephalograms",
+    "index": 87,
+    "id": "087_eeg_mental_arithmetic"
+  },
+  {
+    "modality": "eeg",
+    "task": "mental_arithmetic",
+    "dataset": "Shin2017OpenB",
+    "variant": "shin2017b",
+    "studies": [
+      "Shin2017OpenB"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "shin2017b",
+    "index": 88,
+    "id": "088_eeg_mental_arithmetic"
+  },
+  {
+    "modality": "eeg",
+    "task": "mental_imagery",
+    "dataset": "Scherer2015Individually",
+    "variant": null,
+    "studies": [
+      "Scherer2015Individually"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 5,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Scherer2015Individually",
+    "index": 89,
+    "id": "089_eeg_mental_imagery"
+  },
+  {
+    "modality": "eeg",
+    "task": "mental_workload",
+    "dataset": "Hinss2023Open",
+    "variant": null,
+    "studies": [
+      "Hinss2023Open"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 3,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Eeg",
+      "event_field": "task",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Hinss2023Open",
+    "index": 90,
+    "id": "090_eeg_mental_workload"
+  },
+  {
+    "modality": "eeg",
+    "task": "mismatch_negativity",
+    "dataset": "Kappenman2021ErpMmn",
+    "variant": null,
+    "studies": [
+      "Kappenman2021ErpMmn"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.0
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "Kappenman2021ErpMmn",
+    "index": 91,
+    "id": "091_eeg_mismatch_negativity"
+  },
+  {
+    "modality": "eeg",
+    "task": "motor_execution",
+    "dataset": "Srisrisawang2024Simultaneous",
+    "variant": null,
+    "studies": [
+      "Srisrisawang2024Simultaneous"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 16,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Srisrisawang2024Simultaneous",
+    "index": 92,
+    "id": "092_eeg_motor_execution"
+  },
+  {
+    "modality": "eeg",
+    "task": "motor_execution",
+    "dataset": "Ofner2017UpperExecution",
+    "variant": "ofner2017",
+    "studies": [
+      "Ofner2017UpperExecution"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 7,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "ofner2017",
+    "index": 93,
+    "id": "093_eeg_motor_execution"
+  },
+  {
+    "modality": "eeg",
+    "task": "motor_execution",
+    "dataset": "Schirrmeister2017Deep",
+    "variant": "schirrmeister2017",
+    "studies": [
+      "Schirrmeister2017Deep"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 4,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "schirrmeister2017",
+    "index": 94,
+    "id": "094_eeg_motor_execution"
+  },
+  {
+    "modality": "eeg",
+    "task": "motor_imagery",
+    "dataset": "Dreyer2023Large",
+    "variant": null,
+    "studies": [
+      "Dreyer2023Large"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Dreyer2023Large",
+    "index": 95,
+    "id": "095_eeg_motor_imagery"
+  },
+  {
+    "modality": "eeg",
+    "task": "motor_imagery",
+    "dataset": "Barachant2012Robust",
+    "variant": "barachant2012",
+    "studies": [
+      "Barachant2012Robust"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 3,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "barachant2012",
+    "index": 96,
+    "id": "096_eeg_motor_imagery"
+  },
+  {
+    "modality": "eeg",
+    "task": "motor_imagery",
+    "dataset": "Dornhege2004Boosting",
+    "variant": "dornhege2004",
+    "studies": [
+      "Dornhege2004Boosting"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "dornhege2004",
+    "index": 97,
+    "id": "097_eeg_motor_imagery"
+  },
+  {
+    "modality": "eeg",
+    "task": "motor_imagery",
+    "dataset": "Dreyer2026Proteus",
+    "variant": "dreyer2026proteus",
+    "studies": [
+      "Dreyer2026Proteus"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 3,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "dreyer2026proteus",
+    "index": 98,
+    "id": "098_eeg_motor_imagery"
+  },
+  {
+    "modality": "eeg",
+    "task": "motor_imagery",
+    "dataset": "Faller2012Autocalibration",
+    "variant": "faller2012",
+    "studies": [
+      "Faller2012Autocalibration"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "faller2012",
+    "index": 99,
+    "id": "099_eeg_motor_imagery"
+  },
+  {
+    "modality": "eeg",
+    "task": "motor_imagery",
+    "dataset": "GrosseWentrup2009Beamforming",
+    "variant": "grossewentrup2009",
+    "studies": [
+      "GrosseWentrup2009Beamforming"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "grossewentrup2009",
+    "index": 100,
+    "id": "100_eeg_motor_imagery"
+  },
+  {
+    "modality": "eeg",
+    "task": "motor_imagery",
+    "dataset": "Leeb2007Brain",
+    "variant": "leeb2007",
+    "studies": [
+      "Leeb2007Brain"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "leeb2007",
+    "index": 101,
+    "id": "101_eeg_motor_imagery"
+  },
+  {
+    "modality": "eeg",
+    "task": "motor_imagery",
+    "dataset": "Scherer2012Brain",
+    "variant": "scherer2012",
+    "studies": [
+      "Scherer2012Brain"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "scherer2012",
+    "index": 102,
+    "id": "102_eeg_motor_imagery"
+  },
+  {
+    "modality": "eeg",
+    "task": "motor_imagery",
+    "dataset": "Schwarz2020Analyzing",
+    "variant": "schwarz2020",
+    "studies": [
+      "Schwarz2020Analyzing"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.0
+      }
+    },
+    "output": 3,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "schwarz2020",
+    "index": 103,
+    "id": "103_eeg_motor_imagery"
+  },
+  {
+    "modality": "eeg",
+    "task": "motor_imagery",
+    "dataset": "Stieger2021Continuous",
+    "variant": "stieger2021",
+    "studies": [
+      "Stieger2021Continuous"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 4,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "stieger2021",
+    "index": 104,
+    "id": "104_eeg_motor_imagery"
+  },
+  {
+    "modality": "eeg",
+    "task": "motor_imagery",
+    "dataset": "Tangermann2012Review",
+    "variant": "tangermann2012",
+    "studies": [
+      "Tangermann2012Review"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 4,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "tangermann2012",
+    "index": 105,
+    "id": "105_eeg_motor_imagery"
+  },
+  {
+    "modality": "eeg",
+    "task": "motor_imagery",
+    "dataset": "Wei2022BeetlA",
+    "variant": "wei2022a",
+    "studies": [
+      "Wei2022BeetlA"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 3,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "wei2022a",
+    "index": 106,
+    "id": "106_eeg_motor_imagery"
+  },
+  {
+    "modality": "eeg",
+    "task": "motor_imagery",
+    "dataset": "Wei2022BeetlB",
+    "variant": "wei2022b",
+    "studies": [
+      "Wei2022BeetlB"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 3,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "wei2022b",
+    "index": 107,
+    "id": "107_eeg_motor_imagery"
+  },
+  {
+    "modality": "eeg",
+    "task": "motor_imagery",
+    "dataset": "Zhou2016Fully",
+    "variant": "zhou2016",
+    "studies": [
+      "Zhou2016Fully"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 3,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "zhou2016",
+    "index": 108,
+    "id": "108_eeg_motor_imagery"
+  },
+  {
+    "modality": "eeg",
+    "task": "n170",
+    "dataset": "Kappenman2021ErpN170",
+    "variant": null,
+    "studies": [
+      "Kappenman2021ErpN170"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "Kappenman2021ErpN170",
+    "index": 109,
+    "id": "109_eeg_n170"
+  },
+  {
+    "modality": "eeg",
+    "task": "n2pc",
+    "dataset": "Kappenman2021ErpN2pc",
+    "variant": null,
+    "studies": [
+      "Kappenman2021ErpN2pc"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "Kappenman2021ErpN2pc",
+    "index": 110,
+    "id": "110_eeg_n2pc"
+  },
+  {
+    "modality": "eeg",
+    "task": "n2pc",
+    "dataset": "Reichert2020Impact",
+    "variant": "reichert2020",
+    "studies": [
+      "Reichert2020Impact"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "reichert2020",
+    "index": 111,
+    "id": "111_eeg_n2pc"
+  },
+  {
+    "modality": "eeg",
+    "task": "n400",
+    "dataset": "Kappenman2021ErpN400",
+    "variant": null,
+    "studies": [
+      "Kappenman2021ErpN400"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "description",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "Kappenman2021ErpN400",
+    "index": 112,
+    "id": "112_eeg_n400"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Kappenman2021ErpP3",
+    "variant": null,
+    "studies": [
+      "Kappenman2021ErpP3"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "Kappenman2021ErpP3",
+    "index": 113,
+    "id": "113_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Acqualagna2013Gaze",
+    "variant": "acqualagna2013",
+    "studies": [
+      "Acqualagna2013Gaze"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.0
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "acqualagna2013",
+    "index": 114,
+    "id": "114_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Arico2014Influence",
+    "variant": "arico2013",
+    "studies": [
+      "Arico2014Influence"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "arico2013",
+    "index": 115,
+    "id": "115_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Cattan2019Dataset",
+    "variant": "cattan2019vr",
+    "studies": [
+      "Cattan2019Dataset"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "cattan2019vr",
+    "index": 116,
+    "id": "116_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Guger2009How",
+    "variant": "guger2009",
+    "studies": [
+      "Guger2009How"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.0
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "guger2009",
+    "index": 117,
+    "id": "117_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Haufe2011Eeg",
+    "variant": "haufe2011",
+    "studies": [
+      "Haufe2011Eeg"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "haufe2011",
+    "index": 118,
+    "id": "118_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Hoffmann2008Efficient",
+    "variant": "hoffmann2008",
+    "studies": [
+      "Hoffmann2008Efficient"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "hoffmann2008",
+    "index": 119,
+    "id": "119_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Hubner2016Eeg",
+    "variant": "huebner2016",
+    "studies": [
+      "Hubner2016Eeg"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "huebner2016",
+    "index": 120,
+    "id": "120_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Hubner2017Learning",
+    "variant": "huebner2017",
+    "studies": [
+      "Hubner2017Learning"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "huebner2017",
+    "index": 121,
+    "id": "121_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Kojima2024ReplicationA",
+    "variant": "kojima2024a",
+    "studies": [
+      "Kojima2024ReplicationA"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "kojima2024a",
+    "index": 122,
+    "id": "122_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Kojima2024ReplicationB",
+    "variant": "kojima2024b",
+    "studies": [
+      "Kojima2024ReplicationB"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "kojima2024b",
+    "index": 123,
+    "id": "123_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Korczowski2019BrainBi2014A",
+    "variant": "korczowski2014a",
+    "studies": [
+      "Korczowski2019BrainBi2014A"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "korczowski2014a",
+    "index": 124,
+    "id": "124_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Korczowski2019BrainBi2014B",
+    "variant": "korczowski2014b",
+    "studies": [
+      "Korczowski2019BrainBi2014B"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "korczowski2014b",
+    "index": 125,
+    "id": "125_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Korczowski2019BrainBi2015A",
+    "variant": "korczowski2015a",
+    "studies": [
+      "Korczowski2019BrainBi2015A"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "korczowski2015a",
+    "index": 126,
+    "id": "126_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Korczowski2019BrainBi2015B",
+    "variant": "korczowski2015b",
+    "studies": [
+      "Korczowski2019BrainBi2015B"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "korczowski2015b",
+    "index": 127,
+    "id": "127_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Lee2019EegErp",
+    "variant": "lee2019erp",
+    "studies": [
+      "Lee2019EegErp"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "lee2019erp",
+    "index": 128,
+    "id": "128_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Riccio2013Attention",
+    "variant": "riccio2013",
+    "studies": [
+      "Riccio2013Attention"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "riccio2013",
+    "index": 129,
+    "id": "129_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Romani2025Brainform",
+    "variant": "romani2025",
+    "studies": [
+      "Romani2025Brainform"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "romani2025",
+    "index": 130,
+    "id": "130_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Schaeff2012Exploring",
+    "variant": "schaeff2012",
+    "studies": [
+      "Schaeff2012Exploring"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "schaeff2012",
+    "index": 131,
+    "id": "131_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Schreuder2010New",
+    "variant": "schreuder2010",
+    "studies": [
+      "Schreuder2010New"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "schreuder2010",
+    "index": 132,
+    "id": "132_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Sosulski2019Electroencephalogram",
+    "variant": "sosulski2019",
+    "studies": [
+      "Sosulski2019Electroencephalogram"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "sosulski2019",
+    "index": 133,
+    "id": "133_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Treder2011Gaze",
+    "variant": "treder2011",
+    "studies": [
+      "Treder2011Gaze"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "treder2011",
+    "index": 134,
+    "id": "134_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "Treder2014Decoding",
+    "variant": "treder2014",
+    "studies": [
+      "Treder2014Decoding"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "treder2014",
+    "index": 135,
+    "id": "135_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "p3",
+    "dataset": "VanVeen2019Building",
+    "variant": "vanveen2019",
+    "studies": [
+      "VanVeen2019Building"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloXdawnTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "xdawn_ts_lr",
+    "selector": "vanveen2019",
+    "index": 136,
+    "id": "136_eeg_p3"
+  },
+  {
+    "modality": "eeg",
+    "task": "pathology",
+    "dataset": "Lopez2017Tuab",
+    "variant": null,
+    "studies": [
+      "Lopez2017Tuab"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Eeg",
+      "event_field": "label",
+      "return_one_hot": true
+    },
+    "released": "unset",
+    "manual_studies": [
+      "Lopez2017Tuab"
+    ],
+    "headline": "test/full/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Lopez2017Tuab",
+    "index": 137,
+    "id": "137_eeg_pathology"
+  },
+  {
+    "modality": "eeg",
+    "task": "perception_imagination",
+    "dataset": "Wilson2023Eeg",
+    "variant": null,
+    "studies": [
+      "Wilson2023Eeg"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Word",
+      "event_field": "phase",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Wilson2023Eeg",
+    "index": 138,
+    "id": "138_eeg_perception_imagination"
+  },
+  {
+    "modality": "eeg",
+    "task": "psychopathology",
+    "dataset": "Shirazi2024Hbn",
+    "variant": null,
+    "studies": [
+      "Shirazi2024Hbn"
+    ],
+    "loss": {
+      "name": "MSELoss"
+    },
+    "output": 1,
+    "target": {
+      "=replace=": true,
+      "name": "EventField",
+      "event_types": "Eeg",
+      "event_field": "externalizing",
+      "aggregation": "single"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/pearsonr",
+    "model_class": "CausiloCovTsRidge",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_ridge",
+    "selector": "Shirazi2024Hbn",
+    "index": 139,
+    "id": "139_eeg_psychopathology"
+  },
+  {
+    "modality": "eeg",
+    "task": "reaction_time",
+    "dataset": "Shirazi2024Hbn",
+    "variant": null,
+    "studies": [
+      "Shirazi2024Hbn"
+    ],
+    "loss": {
+      "name": "MSELoss"
+    },
+    "output": 1,
+    "target": {
+      "=replace=": true,
+      "name": "EventField",
+      "event_types": "Stimulus",
+      "event_field": "reaction_time",
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/pearsonr",
+    "model_class": "CausiloCovTsRidge",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_ridge",
+    "selector": "Shirazi2024Hbn",
+    "index": 140,
+    "id": "140_eeg_reaction_time"
+  },
+  {
+    "modality": "eeg",
+    "task": "seizure",
+    "dataset": "Dan2023Bids",
+    "variant": null,
+    "studies": [
+      "Dan2023Bids"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Seizure",
+      "event_field": "state",
+      "return_one_hot": true,
+      "aggregation": "sum",
+      "allow_missing": true,
+      "treat_missing_as_separate_class": true
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Dan2023Bids",
+    "index": 141,
+    "id": "141_eeg_seizure"
+  },
+  {
+    "modality": "eeg",
+    "task": "seizure",
+    "dataset": "Detti2020Eeg",
+    "variant": "detti2020",
+    "studies": [
+      "Detti2020Eeg"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Seizure",
+      "event_field": "state",
+      "return_one_hot": true,
+      "aggregation": "sum",
+      "allow_missing": true,
+      "treat_missing_as_separate_class": true
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "detti2020",
+    "index": 142,
+    "id": "142_eeg_seizure"
+  },
+  {
+    "modality": "eeg",
+    "task": "sex",
+    "dataset": "Getzmann2024Resting",
+    "variant": null,
+    "studies": [
+      "Getzmann2024Resting"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Eeg",
+      "event_field": "sex",
+      "return_one_hot": true,
+      "aggregation": "single"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/full/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Getzmann2024Resting",
+    "index": 143,
+    "id": "143_eeg_sex"
+  },
+  {
+    "modality": "eeg",
+    "task": "sex",
+    "dataset": "Shirazi2024Hbn",
+    "variant": "shirazi2024hbn",
+    "studies": [
+      "Shirazi2024Hbn"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Eeg",
+      "event_field": "sex",
+      "return_one_hot": true,
+      "aggregation": "single"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/full/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "shirazi2024hbn",
+    "index": 144,
+    "id": "144_eeg_sex"
+  },
+  {
+    "modality": "eeg",
+    "task": "sleep_arousal",
+    "dataset": "Ghassemi2018You",
+    "variant": null,
+    "studies": [
+      "Ghassemi2018You"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 2,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "allow_missing": true,
+      "event_types": "SleepArousal",
+      "event_field": "label",
+      "predefined_mapping": {
+        "arousal": 0
+      },
+      "return_one_hot": true,
+      "aggregation": "sum",
+      "treat_missing_as_separate_class": true
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Ghassemi2018You",
+    "index": 145,
+    "id": "145_eeg_sleep_arousal"
+  },
+  {
+    "modality": "eeg",
+    "task": "sleep_onset",
+    "dataset": "Kemp2000Analysis",
+    "variant": null,
+    "studies": [
+      "Kemp2000Analysis"
+    ],
+    "loss": {
+      "name": "MultiLoss",
+      "losses": {
+        "mse": {
+          "name": "MSELoss"
+        }
+      },
+      "weights": {
+        "mse": 0.0001
+      }
+    },
+    "output": 1,
+    "target": {
+      "=replace=": true,
+      "name": "SleepOnsetTargetExtractor",
+      "event_types": "SleepOnsetMarker",
+      "aggregation": "trigger",
+      "cap_s": 600.0
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bmae",
+    "model_class": "CausiloCovTsRidge",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_ridge",
+    "selector": "Kemp2000Analysis",
+    "index": 146,
+    "id": "146_eeg_sleep_onset"
+  },
+  {
+    "modality": "eeg",
+    "task": "sleep_onset",
+    "dataset": "Alvarez2022Haaglanden",
+    "variant": "alvarez2022haaglanden",
+    "studies": [
+      "Alvarez2022Haaglanden"
+    ],
+    "loss": {
+      "name": "MultiLoss",
+      "losses": {
+        "mse": {
+          "name": "MSELoss"
+        }
+      },
+      "weights": {
+        "mse": 0.0001
+      }
+    },
+    "output": 1,
+    "target": {
+      "=replace=": true,
+      "name": "SleepOnsetTargetExtractor",
+      "event_types": "SleepOnsetMarker",
+      "aggregation": "trigger",
+      "cap_s": 600.0
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bmae",
+    "model_class": "CausiloCovTsRidge",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_ridge",
+    "selector": "alvarez2022haaglanden",
+    "index": 147,
+    "id": "147_eeg_sleep_onset"
+  },
+  {
+    "modality": "eeg",
+    "task": "sleep_onset",
+    "dataset": "Ghassemi2018You",
+    "variant": "ghassemi2018you",
+    "studies": [
+      "Ghassemi2018You"
+    ],
+    "loss": {
+      "name": "MultiLoss",
+      "losses": {
+        "mse": {
+          "name": "MSELoss"
+        }
+      },
+      "weights": {
+        "mse": 0.0001
+      }
+    },
+    "output": 1,
+    "target": {
+      "=replace=": true,
+      "name": "SleepOnsetTargetExtractor",
+      "event_types": "SleepOnsetMarker",
+      "aggregation": "trigger",
+      "cap_s": 600.0
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bmae",
+    "model_class": "CausiloCovTsRidge",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_ridge",
+    "selector": "ghassemi2018you",
+    "index": 148,
+    "id": "148_eeg_sleep_onset"
+  },
+  {
+    "modality": "eeg",
+    "task": "sleep_onset",
+    "dataset": "Interaxon2026Muse",
+    "variant": "interaxon2026muse",
+    "studies": [
+      "Interaxon2026Muse"
+    ],
+    "loss": {
+      "name": "MultiLoss",
+      "losses": {
+        "mse": {
+          "name": "MSELoss"
+        }
+      },
+      "weights": {
+        "mse": 0.0001
+      }
+    },
+    "output": 1,
+    "target": {
+      "=replace=": true,
+      "name": "SleepOnsetTargetExtractor",
+      "event_types": "SleepOnsetMarker",
+      "aggregation": "trigger",
+      "cap_s": 600.0
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bmae",
+    "model_class": "CausiloCovTsRidge",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_ridge",
+    "selector": "interaxon2026muse",
+    "index": 149,
+    "id": "149_eeg_sleep_onset"
+  },
+  {
+    "modality": "eeg",
+    "task": "sleep_stage",
+    "dataset": "Kemp2000Analysis",
+    "variant": null,
+    "studies": [
+      "Kemp2000Analysis"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 5,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "allow_missing": true,
+      "event_types": "SleepStage",
+      "event_field": "stage",
+      "return_one_hot": true
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Kemp2000Analysis",
+    "index": 150,
+    "id": "150_eeg_sleep_stage"
+  },
+  {
+    "modality": "eeg",
+    "task": "sleep_stage",
+    "dataset": "Alvarez2022Haaglanden",
+    "variant": "alvarez2022haaglanden",
+    "studies": [
+      "Alvarez2022Haaglanden"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 5,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "allow_missing": true,
+      "event_types": "SleepStage",
+      "event_field": "stage",
+      "return_one_hot": true
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "alvarez2022haaglanden",
+    "index": 151,
+    "id": "151_eeg_sleep_stage"
+  },
+  {
+    "modality": "eeg",
+    "task": "sleep_stage",
+    "dataset": "Ghassemi2018You",
+    "variant": "ghassemi2018you",
+    "studies": [
+      "Ghassemi2018You"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 5,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "allow_missing": true,
+      "event_types": "SleepStage",
+      "event_field": "stage",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "ghassemi2018you",
+    "index": 152,
+    "id": "152_eeg_sleep_stage"
+  },
+  {
+    "modality": "eeg",
+    "task": "ssvep",
+    "dataset": "Wang2017Benchmark",
+    "variant": null,
+    "studies": [
+      "Wang2017Benchmark"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 40,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCoSpectraLogLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cospectra_log_lr",
+    "selector": "Wang2017Benchmark",
+    "index": 153,
+    "id": "153_eeg_ssvep"
+  },
+  {
+    "modality": "eeg",
+    "task": "ssvep",
+    "dataset": "Kalunga2016Online",
+    "variant": "kalunga2016",
+    "studies": [
+      "Kalunga2016Online"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 4,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCoSpectraLogLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cospectra_log_lr",
+    "selector": "kalunga2016",
+    "index": 154,
+    "id": "154_eeg_ssvep"
+  },
+  {
+    "modality": "eeg",
+    "task": "ssvep",
+    "dataset": "Lee2019EegSsvep",
+    "variant": "lee2019ssvep",
+    "studies": [
+      "Lee2019EegSsvep"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 4,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCoSpectraLogLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cospectra_log_lr",
+    "selector": "lee2019ssvep",
+    "index": 155,
+    "id": "155_eeg_ssvep"
+  },
+  {
+    "modality": "eeg",
+    "task": "ssvep",
+    "dataset": "Nakanishi2015Comparison",
+    "variant": "nakanishi2015",
+    "studies": [
+      "Nakanishi2015Comparison"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 12,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCoSpectraLogLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cospectra_log_lr",
+    "selector": "nakanishi2015",
+    "index": 156,
+    "id": "156_eeg_ssvep"
+  },
+  {
+    "modality": "eeg",
+    "task": "ssvep",
+    "dataset": "Oikonomou2016ComparativeA",
+    "variant": "oikonomou2016a",
+    "studies": [
+      "Oikonomou2016ComparativeA"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 5,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCoSpectraLogLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cospectra_log_lr",
+    "selector": "oikonomou2016a",
+    "index": 157,
+    "id": "157_eeg_ssvep"
+  },
+  {
+    "modality": "eeg",
+    "task": "ssvep",
+    "dataset": "Oikonomou2016ComparativeB",
+    "variant": "oikonomou2016b",
+    "studies": [
+      "Oikonomou2016ComparativeB"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 5,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCoSpectraLogLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cospectra_log_lr",
+    "selector": "oikonomou2016b",
+    "index": 158,
+    "id": "158_eeg_ssvep"
+  },
+  {
+    "modality": "eeg",
+    "task": "ssvep",
+    "dataset": "Oikonomou2016ComparativeC",
+    "variant": "oikonomou2016c",
+    "studies": [
+      "Oikonomou2016ComparativeC"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.1
+      }
+    },
+    "output": 5,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Stimulus",
+      "event_field": "code",
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCoSpectraLogLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cospectra_log_lr",
+    "selector": "oikonomou2016c",
+    "index": 159,
+    "id": "159_eeg_ssvep"
+  },
+  {
+    "modality": "eeg",
+    "task": "typing",
+    "dataset": "Levy2026NoninvasiveEeg",
+    "variant": null,
+    "studies": [
+      "Levy2026NoninvasiveEeg"
+    ],
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "kwargs": {
+        "label_smoothing": 0.0
+      }
+    },
+    "output": 29,
+    "target": {
+      "=replace=": true,
+      "name": "LabelEncoder",
+      "event_types": "Keystroke",
+      "event_field": "button",
+      "predefined_mapping": {
+        "s": 0,
+        "o": 1,
+        "t": 2,
+        "e": 3,
+        "n": 4,
+        "c": 5,
+        "i": 6,
+        "a": 7,
+        "<space>": 8,
+        "d": 9,
+        "l": 10,
+        "r": 11,
+        "b": 12,
+        "<special>": 13,
+        "z": 14,
+        "v": 15,
+        "f": 16,
+        "m": 17,
+        "u": 18,
+        "h": 19,
+        "p": 20,
+        "g": 21,
+        "q": 22,
+        "w": 23,
+        "x": 24,
+        "y": 25,
+        "j": 26,
+        "\u00fd": 13,
+        "\u0014": 13,
+        "k": 27,
+        "\u00fc": 13,
+        "\u00fb": 13,
+        "\u00a3": 13,
+        "\u00a4": 13,
+        "<number>": 28,
+        "-": 13,
+        "\u00bf": 13,
+        "`": 13
+      },
+      "return_one_hot": true,
+      "aggregation": "trigger"
+    },
+    "released": "unset",
+    "manual_studies": [],
+    "headline": "test/bal_acc",
+    "model_class": "CausiloCovTsLR",
+    "feature_description": "Task's handcrafted features, followed by train-only PCA above the feature budget",
+    "baseline": "cov_ts_lr",
+    "selector": "Levy2026NoninvasiveEeg",
+    "index": 160,
+    "id": "160_eeg_typing"
+  }
+]

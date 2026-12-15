@@ -1,0 +1,18 @@
+{
+  "USER": "researcher",
+  "ENTITY_NAME": "research",
+  "PROJECT_NAME": "neuralbench",
+  "SLURM_PARTITION": "",
+  "SLURM_CONSTRAINT": "",
+  "SLURM_ACCOUNT": "",
+  "SLURM_QOS": "",
+  "SLURM_EXTRACTOR_QOS": "",
+  "SLURM_CPU_PARTITION": "",
+  "SLURM_CPU_QOS": "",
+  "N_CPUS": 4,
+  "CLUSTER": null,
+  "CACHE_DIR": "artifacts/cache",
+  "SAVE_DIR": "artifacts/experiments",
+  "DATA_DIR": "artifacts/data",
+  "WANDB_HOST": ""
+}

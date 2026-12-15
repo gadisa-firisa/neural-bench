@@ -1,0 +1,379 @@
+{
+  "Acqualagna2013Gaze": [
+    "moabb>=1.7.1"
+  ],
+  "Ajra2026Multimodal": [
+    "mne-bids>=0.19",
+    "openneuro-py>=2026.4.0"
+  ],
+  "Allen2022MassiveRaw": [
+    "scipy>=1.11.4",
+    "h5py>=3.10.0",
+    "requests>=2.31.0",
+    "awscli",
+    "scipy>=1.11.4",
+    "h5py>=3.10.0",
+    "requests>=2.31.0",
+    "pybids"
+  ],
+  "Alvarez2022Haaglanden": [],
+  "Arico2014Influence": [
+    "moabb>=1.7.1"
+  ],
+  "Artemenko2026No": [],
+  "Barachant2012Robust": [
+    "moabb>=1.7.1"
+  ],
+  "Bouchard2013Functional": [
+    "dandi",
+    "h5py"
+  ],
+  "Brown2012Adhd200": [
+    "boto3",
+    "botocore",
+    "nibabel",
+    "pybids"
+  ],
+  "CabreraCastillos2023BurstCvep100": [
+    "moabb>=1.7.1"
+  ],
+  "CabreraCastillos2023BurstCvep40": [
+    "moabb>=1.7.1"
+  ],
+  "CabreraCastillos2023BurstVep100": [
+    "moabb>=1.7.1"
+  ],
+  "CabreraCastillos2023BurstVep40": [
+    "moabb>=1.7.1"
+  ],
+  "Cattan2019Dataset": [
+    "moabb>=1.7.1"
+  ],
+  "Chavarriaga2010Learning": [
+    "moabb>=1.7.1"
+  ],
+  "Chen2023Large": [
+    "python-calamine"
+  ],
+  "Dan2023Bids": [],
+  "Detti2020Eeg": [],
+  "DiMartino2014Autism": [
+    "boto3",
+    "botocore",
+    "nibabel",
+    "pybids"
+  ],
+  "Dornhege2004Boosting": [
+    "moabb>=1.7.1"
+  ],
+  "Dreyer2023Large": [
+    "moabb>=1.7.1"
+  ],
+  "Dreyer2026Proteus": [],
+  "Duan2026OmniIeeg": [
+    "mne-bids>=0.19",
+    "mne_bids",
+    "huggingface_hub"
+  ],
+  "Duan2026OmniIeegHfo": [
+    "huggingface_hub"
+  ],
+  "Fadeev2024Attenuated": [
+    "mne-bids>=0.19",
+    "openneuro-py>=2026.4.0"
+  ],
+  "Faller2012Autocalibration": [
+    "moabb>=1.7.1"
+  ],
+  "Fogarty2025Functional": [
+    "mne-bids>=0.19"
+  ],
+  "Geisler2026Profound": [
+    "mne-bids>=0.19"
+  ],
+  "Getzmann2024Resting": [],
+  "Ghassemi2018You": [],
+  "Goodrick2026Multimodal": [
+    "mne-bids>=0.19",
+    "mne-nirs>=0.6.0"
+  ],
+  "GrosseWentrup2009Beamforming": [
+    "moabb>=1.7.1"
+  ],
+  "Guger2009How": [
+    "moabb>=1.7.1"
+  ],
+  "Hamid2020Tuar": [],
+  "Hammer2024Antagonistic": [
+    "mne-bids>=0.19",
+    "mne_bids",
+    "nemar-py>=0.3.1"
+  ],
+  "Harati2015Tuev": [],
+  "Haufe2011Eeg": [
+    "moabb>=1.7.1"
+  ],
+  "Hinss2023Open": [],
+  "Hoffmann2008Efficient": [
+    "moabb>=1.7.1"
+  ],
+  "Hubner2016Eeg": [
+    "moabb>=1.7.1"
+  ],
+  "Hubner2017Learning": [
+    "moabb>=1.7.1"
+  ],
+  "Interaxon2026Muse": [],
+  "Jack2008Alzheimers": [],
+  "Kalunga2016Online": [
+    "moabb>=1.7.1"
+  ],
+  "Kappenman2021ErpErn": [
+    "moabb>=1.7.1"
+  ],
+  "Kappenman2021ErpLrp": [
+    "moabb>=1.7.1"
+  ],
+  "Kappenman2021ErpMmn": [
+    "moabb>=1.7.1"
+  ],
+  "Kappenman2021ErpN170": [
+    "moabb>=1.7.1"
+  ],
+  "Kappenman2021ErpN2pc": [
+    "moabb>=1.7.1"
+  ],
+  "Kappenman2021ErpN400": [
+    "moabb>=1.7.1"
+  ],
+  "Kappenman2021ErpP3": [
+    "moabb>=1.7.1"
+  ],
+  "Kemp2000Analysis": [],
+  "King2019Functional": [
+    "pybids",
+    "openneuro-py>=2026.4.0",
+    "openneuro-py>=2026.9.1"
+  ],
+  "Kojima2024ReplicationA": [
+    "moabb>=1.7.1"
+  ],
+  "Kojima2024ReplicationB": [
+    "moabb>=1.7.1"
+  ],
+  "Korczowski2019BrainBi2014A": [
+    "moabb>=1.7.1"
+  ],
+  "Korczowski2019BrainBi2014B": [
+    "moabb>=1.7.1"
+  ],
+  "Korczowski2019BrainBi2015A": [
+    "moabb>=1.7.1"
+  ],
+  "Korczowski2019BrainBi2015B": [
+    "moabb>=1.7.1"
+  ],
+  "Kueper2024Eeg": [],
+  "LarsonPrior2013AddingMotor": [],
+  "LarsonPrior2013AddingStoryMath": [],
+  "LarsonPrior2013AddingWorkingMemory": [],
+  "Lee2019EegErp": [
+    "moabb>=1.7.1"
+  ],
+  "Lee2019EegSsvep": [
+    "moabb>=1.7.1"
+  ],
+  "Leeb2007Brain": [
+    "moabb>=1.7.1"
+  ],
+  "Leger2026Cortical": [],
+  "Levy2026NoninvasiveEeg": [
+    "polyglot>=16.7.4",
+    "pyicu>=2.12",
+    "pycld2>=0.41",
+    "morfessor>=2.0.6",
+    "huggingface_hub"
+  ],
+  "Levy2026NoninvasiveMeg": [
+    "polyglot>=16.7.4",
+    "pyicu>=2.12",
+    "pycld2>=0.41",
+    "morfessor>=2.0.6",
+    "huggingface_hub"
+  ],
+  "Li2020Brain": [
+    "mne-bids>=0.19"
+  ],
+  "Lopez2017Tuab": [],
+  "Luke2021Analysis": [
+    "mne-nirs>=0.6.0"
+  ],
+  "MartinezCagigal2023Dataset": [
+    "moabb>=1.7.1"
+  ],
+  "MartinezCagigal2024Dataset": [
+    "moabb>=1.7.1"
+  ],
+  "McNabb2025Wand": [
+    "mne-bids>=0.19",
+    "datalad-installer"
+  ],
+  "Medvedeva2026Multisession": [],
+  "Miller2019Library": [
+    "dipy",
+    "nilearn"
+  ],
+  "Miltiadous2023Dice": [],
+  "Mne2013Sample": [],
+  "Mne2013SampleEeg": [],
+  "Moffat2026Longitudinal": [
+    "mne-bids>=0.19",
+    "openneuro-py>=2026.4.0"
+  ],
+  "Mokienko2026Eeg": [
+    "mne-bids>=0.19",
+    "mne-bids>=0.19"
+  ],
+  "MoralesCervantes2025Exploring": [
+    "mne-bids>=0.19"
+  ],
+  "Nakanishi2015Comparison": [
+    "moabb>=1.7.1"
+  ],
+  "Nejedly2020MulticenterMayo": [
+    "mne-bids>=0.19",
+    "mne_bids",
+    "eegdash>=0.9.1"
+  ],
+  "Nugent2022NimhGonogo": [
+    "mne-bids>=0.19"
+  ],
+  "Nugent2022NimhOddball": [
+    "mne-bids>=0.19"
+  ],
+  "Ofner2017UpperExecution": [
+    "moabb>=1.7.1"
+  ],
+  "Oikonomou2016ComparativeA": [
+    "moabb>=1.7.1"
+  ],
+  "Oikonomou2016ComparativeB": [
+    "moabb>=1.7.1"
+  ],
+  "Oikonomou2016ComparativeC": [
+    "moabb>=1.7.1"
+  ],
+  "Pinho2018Individual": [
+    "pybids",
+    "openneuro-py>=2026.4.0"
+  ],
+  "Pirrung2025Hypoactivation": [
+    "mne-bids>=0.19",
+    "openneuro-py>=2026.4.0",
+    "openpyxl"
+  ],
+  "Poldrack2016Phenome": [
+    "pybids",
+    "openneuro-py>=2026.4.0"
+  ],
+  "Rathee2021Magnetoencephalography": [
+    "mne-bids>=0.19"
+  ],
+  "Reichert2020Impact": [
+    "moabb>=1.7.1"
+  ],
+  "Riccio2013Attention": [
+    "moabb>=1.7.1"
+  ],
+  "Romani2025Brainform": [
+    "moabb>=1.7.1"
+  ],
+  "Schaeff2012Exploring": [
+    "moabb>=1.7.1"
+  ],
+  "Scherer2012Brain": [
+    "moabb>=1.7.1"
+  ],
+  "Scherer2015Individually": [
+    "moabb>=1.7.1"
+  ],
+  "Schirrmeister2017Deep": [
+    "moabb>=1.7.1"
+  ],
+  "Schoffelen2019TwoRest": [
+    "scipy",
+    "praatio"
+  ],
+  "Schreuder2010New": [
+    "moabb>=1.7.1"
+  ],
+  "Schwarz2020Analyzing": [
+    "moabb>=1.7.1"
+  ],
+  "Shader2021Use": [
+    "mne-bids>=0.19",
+    "osfclient>=0.0.5"
+  ],
+  "Shin2017OpenB": [
+    "moabb>=1.7.1"
+  ],
+  "Shin2017OpenFnirs": [
+    "scipy"
+  ],
+  "Shin2018SimultaneousFnirs": [
+    "scipy"
+  ],
+  "Shirazi2024Hbn": [],
+  "Sosulski2019Electroencephalogram": [
+    "moabb>=1.7.1"
+  ],
+  "Srisrisawang2024Simultaneous": [
+    "moabb>=1.7.1"
+  ],
+  "Stieger2021Continuous": [
+    "moabb>=1.7.1"
+  ],
+  "Tangermann2012Review": [
+    "moabb>=1.7.1"
+  ],
+  "Teichmann2022Nature": [
+    "mne-bids>=0.19"
+  ],
+  "Thielen2021From": [
+    "moabb>=1.7.1",
+    "moabb>=1.7.1"
+  ],
+  "Treder2011Gaze": [
+    "moabb>=1.7.1"
+  ],
+  "Treder2014Decoding": [
+    "moabb>=1.7.1"
+  ],
+  "VanDijk2022Two": [],
+  "VanEssen2012HumanRest": [],
+  "VanVeen2019Building": [
+    "moabb>=1.7.1"
+  ],
+  "Wang2017Benchmark": [
+    "moabb>=1.7.1"
+  ],
+  "Wei2022BeetlA": [
+    "moabb>=1.7.1"
+  ],
+  "Wei2022BeetlB": [
+    "moabb>=1.7.1"
+  ],
+  "Wilson2023Eeg": [
+    "boto3"
+  ],
+  "Yucel2025Quantifying": [
+    "mne-bids>=0.19"
+  ],
+  "Zhou2016Fully": [
+    "moabb>=1.7.1"
+  ],
+  "Zyma2019Electroencephalograms": [
+    "boto3",
+    "botocore"
+  ]
+}

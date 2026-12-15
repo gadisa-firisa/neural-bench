@@ -1,0 +1,17 @@
+# Keep downloads, credentials, checkpoints and generated outputs out by default.
+*
+!/.gitignore
+!/README.md
+!/causilo_neuralbench.py
+!/dataset_recovery.py
+!/gpu_suite.py
+!/requirements.txt
+!/neuralbench_config.json
+!/study_requirements.json
+!/tests/
+!/tests/test_*.py
+!/results/
+!/results/report.md
+!/results/seed-scores.csv
+!/results/remaining.csv
+!/results/pair-definitions.json
